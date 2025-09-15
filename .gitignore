@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+*.json
+server/phrases.txt
+server/stewards.txt
+server/bugs.txt
+chroma/
+unsloth_compiled_cache/
+project/
+flux/
+model/
+db/conversation_memory.db
+outputs/
+llama.cpp/
+crowbot_model/

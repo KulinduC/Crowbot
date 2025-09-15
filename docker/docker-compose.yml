@@ -1,0 +1,62 @@
+services:
+  crowbot:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: crowbot
+    restart: unless-stopped
+
+    # Performance optimizations
+    network_mode: "host"
+    ipc: host
+    security_opt:
+      - seccomp:unconfined
+    shm_size: 16gb
+
+    environment:
+      # Discord Bot Configuration
+      - DISCORD_TOKEN=${DISCORD_TOKEN}
+
+      # Ollama Configuration (running inside container)
+      - OLLAMA_URL=http://localhost:11434
+      - OLLAMA_MODEL=kcjby/crowbot:latest
+
+      # Database paths
+      - CHROMA_PATH=./rag/chroma
+      - MEMORY_DB_PATH=./db/conversation_memory.db
+      - CHROMA_COLLECTION=crowbot
+
+      # Memory settings
+      - MEMORY_ENABLED=true
+      - MAX_MEMORY_LENGTH=15
+      - MEMORY_RETENTION_DAYS=30
+      - CLEANUP_INTERVAL_HOURS=24
+
+      # Ollama performance optimizations
+      - OLLAMA_NUM_PARALLEL=1
+      - OLLAMA_MAX_LOADED_MODELS=1
+      - OLLAMA_FLASH_ATTENTION=1
+
+    volumes:
+      # Persist database files (with performance caching)
+      - ../db:/app/db:cached
+      - ../rag/chroma:/app/rag/chroma:cached
+      - ../rag/data:/app/rag/data:cached
+
+    # Resource limits
+    mem_limit: 20g
+    cpus: 16
+
+    # Health check
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import requests; requests.get('http://localhost:11434/api/tags', timeout=5)",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s

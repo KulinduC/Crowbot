@@ -1,0 +1,77 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+env
+pip-log.txt
+pip-delete-this-directory.txt
+.tox
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+.git
+.mypy_cache
+.pytest_cache
+.hypothesis
+project/
+
+# Virtual environments
+.venv*
+venv/
+ENV/
+env/
+.venv/
+env10/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Project specific
+outputs/
+tall\ unsloth\ -y
+*.db
+*.sqlite
+*.sqlite3
+
+# Documentation
+README.md
+*.md
+
+# Logs
+*.log
+
+*.png
+*.jpeg
+
+# LLM files
+outputs/
+unsloth_compiled_cache/
+_unsloth_sentencepiece_temp/
+llama.cpp/
+finetune/
+flux/
+*.json
+*.jinja

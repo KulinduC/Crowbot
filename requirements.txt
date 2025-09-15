@@ -1,0 +1,26 @@
+discord.py==2.3.2
+python-dotenv==1.0.1
+
+# LLM Fine-tuning & GPU acceleration
+unsloth==2024.8
+unsloth_zoo==2025.8.6
+torch==2.8.0
+torchvision==0.23.0
+#triton==3.4.0
+xformers==0.0.32.post2
+transformers==4.55.2
+accelerate==1.10.0
+peft==0.17.0
+trl==0.8.6
+bitsandbytes==0.47.0
+datasets==3.4.1
+scikit-learn==1.7.1
+
+# RAG System
+chromadb==1.0.17
+pypdf==6.0.0
+langchain==0.3.27
+langchain-community==0.3.27
+langchain-ollama==0.3.6
+langchain-chroma==0.2.5
+tiktoken==0.1.1

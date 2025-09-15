@@ -1,0 +1,15 @@
+# Requirements for Docker container (bot runtime only)
+# Excludes fine-tuning libraries (PyTorch, Unsloth, etc.)
+
+# Discord Bot
+discord.py==2.3.2
+python-dotenv==1.0.1
+
+# RAG System
+chromadb==1.0.17
+pypdf==6.0.0
+langchain==0.3.27
+langchain-community==0.3.27
+langchain-ollama==0.3.6
+langchain-chroma==0.2.5
+tiktoken==0.1.1

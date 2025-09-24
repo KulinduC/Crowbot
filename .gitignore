@@ -13,4 +13,5 @@ model/
 db/conversation_memory.db
 outputs/
 llama.cpp/
+.DS_Store
 crowbot_model/
